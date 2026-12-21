@@ -6,6 +6,7 @@ import "../../../../css/Login.css";
 function LoginForm() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [error, setError] = useState("");
     const navigate = useNavigate();
 
     async function handleSubmit(event) {
@@ -15,7 +16,7 @@ function LoginForm() {
             localStorage.setItem("token", data.data.token);
             navigate("/home");
         } catch (error) {
-            alert(error.message);
+            setError(error.message);
         }
     }
 
@@ -31,6 +32,7 @@ function LoginForm() {
                     placeholder="Enter your email"
                     value={email} // Giá trị hiển thị trong ô Email được lấy từ State email
                     onChange={(e) => setEmail(e.target.value)} // Khi người dùng nhập hoặc thay đổi nội dung, React gọi setEmail() để cập nhật State.
+                    required
                 />
             </div>
 
@@ -44,8 +46,14 @@ function LoginForm() {
                     placeholder="Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    required
                 />
             </div>
+
+            {/* Hiển thị thông báo lỗi nếu có */}
+            {error && (
+                <p className="login-error">{error}</p>
+            )}
 
             <button className="login-button" type="submit">Login</button>
         </form>
